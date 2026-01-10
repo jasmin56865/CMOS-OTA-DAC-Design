@@ -58,19 +58,26 @@ All transistors operate in the saturation region under an input common-mode volt
 
 Based on preliminary tuning, I set the W/L of the NMOS U6, which is connected in series with the current source, to 1/6.
 Since the maximum current is less than 60 µA, the tail current was set to around 40 µA. 
-According to the relationship I1/I2 = (W/L)1 / (W/L)2, I set the width-to-length ratio of U5 to 1/24. 
+According to the relationship 
+\begin{equation}
+\frac{I_1}{I_2} = \frac{(W/L)_1}{(W/L)_2}
+\end{equation}
+I set the width-to-length ratio of U5 to 1/24. 
 Following the same principle, the width-to-length ratios of the other transistors were calculated and set accordingly.
 
 \subsection{Simulation Results} 
 DC operating point simulations verify that all MOS transistors operate in saturation. 
 Moreover,the maximum current (i.e., the tail current) is 41 µA.
 Additionally, both the input and output voltages remain within the range of 0.9 V to 1.5 V.
-AC simulation results show that the open-loop gain can be observed as 43.56 dB and the unity gain bandwidth is higher than 30\,MHz with a 2\,pF load.
+AC simulation results show that the open-loop gain can be observed as 43.56 dB and the unity gain bandwidth is higher than 30\,
+MHz with a 2\,pF load.
 According to the cursor readings, when the cursor is moved to the point where the gain is 77.091 mdB 
-(i.e., approximately 0 dB), the corresponding unity-gain frequency is 30.46 MHz, which exceeds the required 30 MHz and thus meets the specification.
+(i.e., approximately 0 dB), the corresponding unity-gain frequency is 30.46 MHz, 
+which exceeds the required 30 MHz and thus meets the specification.
 Closed-loop simulations confirm correct operation for input voltages from 0.9\,V to 1.5\,V.
 
-The DC operation point is also shown in Fig.~\ref{fig:ota_schematic}. The AC simulation is shown in Fig.~\ref{fig:ota_AC_schematic}.
+The DC operation point is also shown in Fig.~\ref{fig:ota_schematic}. 
+The AC simulation is shown in Fig.~\ref{fig:ota_AC_schematic}.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.9\linewidth]{figure/ota_AC_schematic.png}
@@ -102,7 +109,17 @@ The output voltage is given by
 \begin{equation}
 V_{out} = V_{ref} + D \cdot V_{LSB}
 \end{equation}
-where $D$ is the digital input code and $V_{LSB}=-(Vref-Vgnd)*(Rref/R)/8=0.6*1/8=0.075$\,V.
+where $D$ is the digital input code ($D = 0 \sim 7$), and the least significant bit
+(LSB) voltage is given by
+\begin{equation}
+V_{LSB} = \frac{(V_{ref}-V_{gnd}) \cdot (R_{ref}/R)}{2^N}
+\end{equation}
+where $N$ is the DAC resolution. In this design, $N=3$, $R_{ref}=R$,
+$V_{ref}-V_{gnd}=0.6$\,V, resulting in
+\begin{equation}
+V_{LSB} = \frac{0.6}{8} = 0.075~\text{V}.
+\end{equation}
+
 
 When a high-level input of 1.8 V is applied, it is treated as the digital input signal "1". 
 Conversely, a low-level input of 0 V is treated as the digital input signal "0". 
@@ -242,7 +259,33 @@ the resulting DNL and INL remain within the specified limits.
 
 
 \subsection{Error Analysis}
-Nonlinearity mainly arises from resistor mismatch, finite OTA gain, and parasitic effects.
+
+Based on the simulated DAC output voltages, a systematic deviation from the ideal
+transfer characteristic can be observed. The error is small at low digital codes
+and gradually increases as the code value increases. The maximum deviation occurs
+at the highest code, where the output voltage error is approximately $-0.031$\,V,
+corresponding to about $-0.41$\,LSB.
+
+The dominant source of this error is the finite open-loop gain of the 5-transistor OTA.
+As a single-stage low-power amplifier, the OTA cannot provide an ideal virtual node
+at its input. At higher output voltages, the limited gain results in slight gain
+compression, which causes the DAC output voltage to fall below the ideal value,
+leading to increasing negative INL at higher codes.
+
+In addition, the implemented R--R resistor network introduces code-dependent loading
+effects. Unlike the conventional R--2R ladder, the equivalent resistance seen at the
+summing node varies with the digital input code. As more branches are activated at
+higher codes, the effective loading increases, which further contributes to the
+observed nonlinearity.
+
+Minor errors may also arise from the non-ideal on-resistance of the inverter-driven
+switches. However, since the inverters are used only in the digital control path and
+the DAC resolution is limited to 3 bits, this effect is relatively small compared to
+the impact of OTA finite gain and resistor network loading.
+
+Despite these non-idealities, the measured DNL values remain within $\pm 0.5$\,LSB,
+and the maximum INL is well below $\pm 1$\,LSB. Therefore, the DAC satisfies the
+linearity requirements specified in this project.
 
 \section{Conclusion}
 A 5-transistor OTA and a 3-bit R-2R DAC were successfully designed and simulated using TSMC 0.18\,\textmu m CMOS technology.

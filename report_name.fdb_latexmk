@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1768058498.61577 "/home/jasmin/latex/analog_circuits/report_name.tex" "report_name.pdf" "report_name" 1768058500.14013 0
+["pdflatex"] 1768059626.44691 "/home/jasmin/latex/analog_circuits/report_name.tex" "report_name.pdf" "report_name" 1768059628.01642 0
   "/etc/texmf/web2c/texmf.cnf" 1767974412.93893 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/jasmin/latex/analog_circuits/report_name.tex" 1768058496.5652 10015 af380f12c0581dc1639008a3182fd4a2 ""
+  "/home/jasmin/latex/analog_circuits/report_name.tex" 1768059624.69756 11907 6afeeca288e458bb22dcf8615e50bf98 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -83,8 +83,8 @@
   "figure/DAC_schematic.png" 1768046839.15733 55670 00d4a5445c3ea2b4f20b74fddc7b2e10 ""
   "figure/ota_AC_schematic.png" 1768043986.70263 85091 bd4dd209e6f0411f6c0f297ba50e5afa ""
   "figure/ota_schematic.png" 1768040756.61385 121342 a0e87ac8a81cc4ecea8d410804dc6df0 ""
-  "report_name.aux" 1768058500.09221 3538 8a5b9471c94eb788c21c29fa1d1956d1 "pdflatex"
-  "report_name.tex" 1768058496.5652 10015 af380f12c0581dc1639008a3182fd4a2 ""
+  "report_name.aux" 1768059627.96208 3538 09dec84b44d9c73078c11cf5ba4ab005 "pdflatex"
+  "report_name.tex" 1768059624.69756 11907 6afeeca288e458bb22dcf8615e50bf98 ""
   (generated)
   "report_name.aux"
   "report_name.log"
