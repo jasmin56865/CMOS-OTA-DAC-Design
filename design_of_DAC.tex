@@ -21,7 +21,7 @@ Email: zhangyj2024@shanghaitech.edu.cn
 \begin{abstract}
 In this project, a 5-transistor operational transconductance amplifier (OTA) and a 3-bit digital-to-analog converter (DAC) were designed and simulated using TSMC 0.18\,\textmu m CMOS technology.
 The OTA was designed to meet specifications on gain, bandwidth, power consumption, and input/output voltage range under a 1.8\,V supply.
-Based on the designed OTA, a 3-bit R-2R ladder DAC was implemented with a reference ground of 0.8\,V and a least significant bit (LSB) voltage of 0.075\,V.
+Based on the designed OTA, a 3-bit R-2R ladder DAC was implemented with a reference ground of 0.9\,V and a least significant bit (LSB) voltage of 0.075\,V.
 Simulation results demonstrate that the OTA satisfies all required specifications and the DAC achieves acceptable linearity, with differential nonlinearity (DNL) and integral nonlinearity (INL) within the given limits.
 \end{abstract}
 
@@ -42,6 +42,8 @@ Based on the designed OTA, a 3-bit DAC using an R-2R resistor ladder is implemen
 \subsection{Architecture and Operation}
 The designed OTA adopts a classical 5-transistor structure, consisting of an NMOS differential input pair, a PMOS current mirror load, and a tail current source transistor.
 The differential input pair converts the input voltage difference into a differential current, while the current mirror load provides differential-to-single-ended conversion.
+In the simulation schematic, U1, U2, U3, and U4 are configured as differential pairs, while U5 and U6 serve as current mirrors. 
+The desired current characteristics are achieved by specifying appropriate transistor width-to-length ratios (as detailed in the following section).
 
 The OTA architecture is shown in Fig.~\ref{fig:ota_schematic}.
 \begin{figure}[h]
@@ -85,13 +87,13 @@ The AC simulation is shown in Fig.~\ref{fig:ota_AC_schematic}.
 \label{fig:ota_AC_schematic}
 \end{figure}
 
-\section{3-bit R-R DAC Design}
+\section{3-bit R-2R DAC Design}
 
 \subsection{DAC Architecture}
-A 3-bit DAC based on an R-R resistor ladder is designed and integrated with the OTA.
+A 3-bit DAC based on an R-2R resistor ladder is designed and integrated with the OTA.
 The OTA is configured as a buffer to drive a 2\,pF capacitive load.
 
-Digital control signals for the DAC are generated using CMOS inverters ($74HC04D_2V$).
+Digital control signals for the DAC are generated using CMOS inverters (74HC04D\_2V).
 The inverters provide complementary control signals for the resistor network switches,
 ensuring mutually exclusive connections to the reference ground and the summing node.
 Since the inverters are used only in the digital control path and do not process analog signals directly, 
@@ -99,7 +101,7 @@ their impact on DAC linearity is negligible. In simulation, the inverter outputs
 which is sufficient to properly drive the DAC switching network.
 
 
-\subsection{R-R Ladder Analysis}
+\subsection{R-2R Ladder Analysis}
 Since a DC voltage of 0.9 V is applied to ground and a Vref of 0.3 V is given, 
 the actual Vref used in calculation is 0.3 - 0.9 = -0.6 V. Correspondingly, each bit corresponds to 0.6 / 8 = 0.075 V. 
 That is, when the input digital signal increases by 1 bit, the output voltage should increase by 0.075 V. 
@@ -216,14 +218,34 @@ Code & Theoretical (V) & Simulated (V) \\
 \end{table}
 
 \subsection{DNL and INL Analysis}
-The DNL values are calculated from the voltage differences between adjacent codes.
-The maximum deviation of the step size from the ideal LSB is found to be within
-$\pm 0.5$ LSB for all transitions, indicating that the DAC output is monotonic.
-The INL is evaluated by comparing the measured output voltages with the ideal linear
-transfer characteristic. The maximum INL is within $\pm 1$ LSB over the full output range.
+The differential nonlinearity (DNL) is evaluated by comparing the voltage step
+between two adjacent output codes with the ideal LSB value. It is defined as
+\begin{equation}
+\mathrm{DNL}(k) = \frac{V_k - V_{k-1}}{V_{LSB}} - 1,
+\end{equation}
+where $V_k$ and $V_{k-1}$ are the measured output voltages corresponding to the
+$k$th and $(k-1)$th digital input codes, respectively.
 
-The calculated DNL and INL values are summerized in Table~\ref {tab:dnl_inl},
-which remain within $\pm0.5$\,LSB and $\pm1$\,LSB, respectively, satisfying the design requirements.
+The integral nonlinearity (INL) represents the accumulated deviation of the DAC
+transfer characteristic from the ideal linear response and is defined as
+\begin{equation}
+\mathrm{INL}(k) = \frac{V_k - V_{\text{ideal},k}}{V_{LSB}},
+\end{equation}
+where
+\begin{equation}
+V_{\text{ideal},k} = V_{gnd} + k \cdot V_{LSB}.
+\end{equation}
+
+Based on the simulated output voltages, the maximum deviation of the step size
+from the ideal LSB is found to be within $\pm 0.5$\,LSB for all code transitions,
+indicating that the DAC output is monotonic. The INL is evaluated by comparing the
+measured output voltages with the ideal linear transfer characteristic, and the
+maximum INL is within $\pm 1$\,LSB over the full output range.
+
+The calculated DNL and INL values are summarized in Table~\ref{tab:dnl_inl},
+which remain within $\pm 0.5$\,LSB and $\pm 1$\,LSB, respectively, satisfying
+the design requirements.
+
 
 \begin{table}[h]
 \caption{DNL and INL of the 3-bit DAC}

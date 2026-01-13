@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1768059626.44691 "/home/jasmin/latex/analog_circuits/report_name.tex" "report_name.pdf" "report_name" 1768059628.01642 0
+["pdflatex"] 1768062970.15709 "/home/jasmin/latex/analog_circuits/report_name.tex" "report_name.pdf" "report_name" 1768062971.74293 0
   "/etc/texmf/web2c/texmf.cnf" 1767974412.93893 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/jasmin/latex/analog_circuits/report_name.tex" 1768059624.69756 11907 6afeeca288e458bb22dcf8615e50bf98 ""
+  "/home/jasmin/latex/analog_circuits/report_name.tex" 1768062968.21036 12862 53f686fd6cd0601e21c0494f600a5517 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -34,6 +34,7 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb" 1136849748 44729 811d6c62865936705a31c797a1d5dada ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb" 1136849748 44656 0cbca70e0534538582128f6b54593cca ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb" 1136849748 46026 6dab18b61c907687b520c72847215a68 ""
@@ -83,8 +84,8 @@
   "figure/DAC_schematic.png" 1768046839.15733 55670 00d4a5445c3ea2b4f20b74fddc7b2e10 ""
   "figure/ota_AC_schematic.png" 1768043986.70263 85091 bd4dd209e6f0411f6c0f297ba50e5afa ""
   "figure/ota_schematic.png" 1768040756.61385 121342 a0e87ac8a81cc4ecea8d410804dc6df0 ""
-  "report_name.aux" 1768059627.96208 3538 09dec84b44d9c73078c11cf5ba4ab005 "pdflatex"
-  "report_name.tex" 1768059624.69756 11907 6afeeca288e458bb22dcf8615e50bf98 ""
+  "report_name.aux" 1768062971.6987 3538 7feca7906cd1c9666a497be79c494860 "pdflatex"
+  "report_name.tex" 1768062968.21036 12862 53f686fd6cd0601e21c0494f600a5517 ""
   (generated)
   "report_name.aux"
   "report_name.log"
