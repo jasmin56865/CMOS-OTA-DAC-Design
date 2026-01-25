@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1768064886.05876 "/home/jasmin/latex/analog_circuits/design_of_DAC.tex" "design_of_DAC.pdf" "design_of_DAC" 1768064887.68696 0
+["pdflatex"] 1769350548.15957 "/home/jasmin/latex/analog_circuits/design_of_DAC.tex" "design_of_DAC.pdf" "design_of_DAC" 1769350550.44236 0
   "/etc/texmf/web2c/texmf.cnf" 1767974412.93893 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/jasmin/latex/analog_circuits/design_of_DAC.tex" 1768064884.37774 12866 df1ee5f6e7774cf2bc349ff6603d8a32 ""
+  "/home/jasmin/latex/analog_circuits/design_of_DAC.tex" 1769350547.78151 12877 6bc7800faece98aa23f6356b97e69c52 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -73,8 +73,8 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1767974429.84904 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1767974450 8212058 ce752653d50ba33c8414fb4e45e8baa9 ""
-  "design_of_DAC.aux" 1768064887.6352 3540 c3646f5f8a3b424cdb827cbaf7edf488 "pdflatex"
-  "design_of_DAC.tex" 1768064884.37774 12866 df1ee5f6e7774cf2bc349ff6603d8a32 ""
+  "design_of_DAC.aux" 1769350550.33818 3540 c3646f5f8a3b424cdb827cbaf7edf488 "pdflatex"
+  "design_of_DAC.tex" 1769350547.78151 12877 6bc7800faece98aa23f6356b97e69c52 ""
   "figure/000.png" 1768055887.93427 71193 1f2f20d744c6deda00e1559a0d709089 ""
   "figure/001.png" 1768055947.10059 70796 10c90a8304a2af76bf7acac092166762 ""
   "figure/010.png" 1768055987.26885 70370 9cc73468e8daa6b587181372ba06e832 ""
